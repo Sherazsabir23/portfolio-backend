@@ -1,3 +1,5 @@
+throw new Error("THIS IS MY NEW CODE");
+
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -5,10 +7,10 @@ const { Resend } = require("resend");
 
 dotenv.config();
 
+
 const app = express();
-const resend = new Resend(process.env.RESEND_API_KEY);
-console.log("RESEND_API_KEY:", process.env.RESEND_API_KEY);
-console.log("ENV KEYS:", Object.keys(process.env));
+const resend = new Resend("re_YOUR_ACTUAL_API_KEY");
+
 
 app.use(
   cors({
