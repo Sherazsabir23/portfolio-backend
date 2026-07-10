@@ -7,8 +7,19 @@ dotenv.config();
 
 const app = express();
 const resend = new Resend(process.env.RESEND_API_KEY);
+console.log("RESEND_API_KEY:", process.env.RESEND_API_KEY);
+console.log("ENV KEYS:", Object.keys(process.env));
 
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://your-frontend.vercel.app",
+        
+    ],
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 
