@@ -12,6 +12,11 @@ const app = express();
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 
+app.use((req, res, next) => {
+  console.log(req.method, req.url);
+  next();
+});
+
 app.use(cors({
   origin: "https://portfolio-frontend-lyart-six.vercel.app",
 }));
