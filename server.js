@@ -12,16 +12,11 @@ const app = express();
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 
-app.use(
-  cors({
-    origin: [
-      process.env.VITE_API_URL,
-      
-        
-    ],
-    credentials: true,
-  })
-);
+app.use(cors({
+  origin: "https://portfolio-frontend-lyart-six.vercel.app",
+}));
+
+
 app.use(express.json());
 
 
@@ -32,7 +27,7 @@ app.get("/", (req, res) => {
 
 // Send Email Route
 app.post("/send-email", async (req, res) => {
-   
+
   try {
     const { name, email, project, message } = req.body;
 
