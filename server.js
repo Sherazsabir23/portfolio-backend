@@ -1,4 +1,4 @@
-throw new Error("THIS IS MY NEW CODE");
+
 
 const express = require("express");
 const cors = require("cors");
@@ -9,7 +9,7 @@ dotenv.config();
 
 
 const app = express();
-const resend = new Resend("re_YOUR_ACTUAL_API_KEY");
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 
 app.use(
@@ -43,7 +43,7 @@ app.post("/send-email", async (req, res) => {
         message: "Please fill all fields.",
       });
     }
-console.log("Before Resend");
+
     // Send Email
     const data = await resend.emails.send({
       from: "Portfolio <onboarding@resend.dev>", // Testing sender
@@ -60,7 +60,7 @@ console.log("Before Resend");
         <p>${message}</p>
       `,
     });
-console.log("AFter Resend");
+
 
     res.status(200).json({
       success: true,
