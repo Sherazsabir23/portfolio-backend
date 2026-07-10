@@ -15,8 +15,8 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 app.use(
   cors({
     origin: [
-      "http://localhost:5173",
-      "https://your-frontend.vercel.app",
+      process.env.VITE_API_URL,
+      
         
     ],
     credentials: true,
