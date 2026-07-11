@@ -15,7 +15,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 
 app.use(cors({
-  origin: "https://portfolio-frontend-lyart-six.vercel.app",
+  origin: "https://sherazsabir.site",
 }));
 
 
